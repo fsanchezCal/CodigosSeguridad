@@ -37,7 +37,7 @@ React.useEffect(()=>{
                 <h2>Elimiar {name}</h2>
                 <p>Por favor, escribe el codigo de seguridad para comprobar </p>
 
-                {error && (
+                {(error) && !loading && (
                     <p>El codigo es incorrecto</p>
                 )}
 
@@ -50,8 +50,7 @@ React.useEffect(()=>{
                 onChange={(event)=>{             
                     setValue(event.target.value)
                 }}/>
-                <button onClick={()=>{
-                    setError(false);
+                <button onClick={()=>{               
                     setLoadig(true);
                 }}>Comprobar</button>
             </div>
