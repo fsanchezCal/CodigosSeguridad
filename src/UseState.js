@@ -1,9 +1,15 @@
 
 import React from "react";
 
+
+const SECURITY_CODE = 'paradigma'
+
 function UseState({name}){
 const [error,setError] = React.useState(false);
 const [loading,setLoadig] = React.useState(false);
+const [value,setValue] = React.useState('');
+
+console.log(value);
 
 React.useEffect(()=>{
     console.log("Empezando el efecto")
@@ -12,6 +18,12 @@ React.useEffect(()=>{
             setTimeout(()=>{
             console.log("Haciedo la validacion")
             setLoadig(false);
+           
+
+            if(value !== SECURITY_CODE){
+                setError(true);
+            }
+           
 
             console.log("terminado la validacio")
         },3000)
@@ -34,8 +46,14 @@ React.useEffect(()=>{
                 )}
 
 
-                <input placeholder='Codigo de seguridad'/>
-                <button onClick={()=>setLoadig(true)}>Comprobar</button>
+                <input placeholder='Codigo de seguridad' value={value} 
+                onChange={(event)=>{             
+                    setValue(event.target.value)
+                }}/>
+                <button onClick={()=>{
+                    setError(false);
+                    setLoadig(true);
+                }}>Comprobar</button>
             </div>
         );
 }
