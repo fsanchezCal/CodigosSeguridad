@@ -17,14 +17,10 @@ React.useEffect(()=>{
         if(loading){
             setTimeout(()=>{
             console.log("Haciedo la validacion")
-            setLoadig(false);
-           
-
             if(value !== SECURITY_CODE){
                 setError(true);
-            }
-           
-
+            }     
+            setLoadig(false);
             console.log("terminado la validacio")
         },3000)
     }
@@ -52,6 +48,7 @@ React.useEffect(()=>{
                 }}/>
                 <button onClick={()=>{               
                     setLoadig(true);
+                    setError(false);
                 }}>Comprobar</button>
             </div>
         );
