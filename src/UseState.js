@@ -8,7 +8,9 @@ function UseState({name}){
     const [state,setState] = React.useState({
         value: '',
         error: false,
-        loading:false
+        loading:false,
+        deleted: false,
+        confirmed: false
     });
 
 
@@ -20,10 +22,16 @@ React.useEffect(()=>{
         if(state.loading){
             setTimeout(()=>{
             console.log("Haciedo la validacion")
-                setState({
-                    ...state,
-                    error: state.value !== SECURITY_CODE,
-                    loading: false
+           
+                setState((prevState) => {
+                const isCodeIncorrect = state.value !== SECURITY_CODE;
+                   return{ 
+                    ...prevState,
+                    error: isCodeIncorrect,
+                    loading: false,
+                    confirmed: !isCodeIncorrect
+
+                   }
                 })
                 
             console.log("terminado la validacio")
@@ -33,7 +41,8 @@ React.useEffect(()=>{
 
 },[state.loading])
 
-    return (
+   if(!state.deleted && !state.confirmed){
+     return (
             <div>
                 <h2>Elimiar {name}</h2>
                 <p>Por favor, escribe el codigo de seguridad para comprobar </p>
@@ -63,6 +72,42 @@ React.useEffect(()=>{
                 }}>Comprobar</button>
             </div>
         );
+   }
+   else if(state.confirmed && !state.deleted){
+        return(
+            <React.Fragment>
+                <p>Pedimos confirmacio.¿Estas seguro? </p>
+                <button onClick={() =>{
+                    setState({
+                        ...state,
+                        deleted: true
+                    })
+
+                }}>Si, elminar</button>
+                <button onClick={()=>{
+                    setState({
+                        ...state,
+                        confirmed :false
+                    })
+                }}>No, volver</button>
+            </React.Fragment>
+        );
+   }
+   else{
+    return(
+            <React.Fragment>
+                <p>Eliminado co exito</p>
+                <button onClick={()=>{
+                    setState({
+                        ...state,
+                        confirmed :false,
+                        deleted: false,
+                        value : '',
+                    })
+                }}>Resetear, volver atras</button>
+            </React.Fragment>
+        );
+   }
 }
 
 export {UseState};
