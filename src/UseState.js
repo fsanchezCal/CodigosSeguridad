@@ -14,7 +14,56 @@ function UseState({name}){
     });
 
 
-console.log(state.value);
+const onConfirm = () => {
+ setState((prevState) => {
+        const isCodeIncorrect = prevState.value !== SECURITY_CODE;
+            return{ 
+            ...prevState,
+            error: isCodeIncorrect,
+            loading: false,
+            confirmed: !isCodeIncorrect
+
+            }
+        })
+}
+
+const onWrite =(newValue) => {
+     setState({
+        ...state,
+        value:newValue
+    });
+};
+
+const onCheck=()=>{
+     setState({
+        ...state,
+        loading:true,
+        error:false
+    })
+};
+
+const onDelete =()=>{
+     setState({
+        ...state,
+        deleted: true
+    })
+}
+
+const onBack = () =>{
+     setState({
+        ...state,
+        confirmed :false
+    })
+};
+
+const onReset = () => {
+setState({
+        ...state,
+        confirmed :false,
+        deleted: false,
+        value : '',
+    })
+}
 
 React.useEffect(()=>{
     console.log("Empezando el efecto")
@@ -22,18 +71,7 @@ React.useEffect(()=>{
         if(state.loading){
             setTimeout(()=>{
             console.log("Haciedo la validacion")
-           
-                setState((prevState) => {
-                const isCodeIncorrect = state.value !== SECURITY_CODE;
-                   return{ 
-                    ...prevState,
-                    error: isCodeIncorrect,
-                    loading: false,
-                    confirmed: !isCodeIncorrect
-
-                   }
-                })
-                
+               onConfirm();              
             console.log("terminado la validacio")
         },3000)
     }
@@ -58,17 +96,10 @@ React.useEffect(()=>{
 
                 <input placeholder='Codigo de seguridad' value={state.value} 
                 onChange={(event)=>{             
-                    setState({
-                        ...state,
-                        value:event.target.value
-                    })
+                   onWrite(event.target.value);
                 }}/>
                 <button onClick={()=>{               
-                    setState({
-                        ...state,
-                        loading:true,
-                        error:false
-                    })
+                   onCheck();
                 }}>Comprobar</button>
             </div>
         );
@@ -78,17 +109,11 @@ React.useEffect(()=>{
             <React.Fragment>
                 <p>Pedimos confirmacio.¿Estas seguro? </p>
                 <button onClick={() =>{
-                    setState({
-                        ...state,
-                        deleted: true
-                    })
+                   onDelete();
 
                 }}>Si, elminar</button>
                 <button onClick={()=>{
-                    setState({
-                        ...state,
-                        confirmed :false
-                    })
+                   onBack();
                 }}>No, volver</button>
             </React.Fragment>
         );
@@ -98,12 +123,7 @@ React.useEffect(()=>{
             <React.Fragment>
                 <p>Eliminado co exito</p>
                 <button onClick={()=>{
-                    setState({
-                        ...state,
-                        confirmed :false,
-                        deleted: false,
-                        value : '',
-                    })
+                    onReset();
                 }}>Resetear, volver atras</button>
             </React.Fragment>
         );
